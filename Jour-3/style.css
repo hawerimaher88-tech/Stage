@@ -1,0 +1,322 @@
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    height: 86px;
+    background-color: #101010;
+    border-bottom: 1px solid #333;
+    position: relative;
+    z-index: 10;
+}
+
+.navbar-brand {
+    color: #e7c092 !important;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo i {
+    font-size: 48px;
+    color: #e7c092;
+}
+
+.logo h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.logo span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+
+/* NAVIGATION LINKS */
+
+.navbar-nav {
+    gap: 30px;
+}
+
+.nav-link {
+    color: white !important;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #e7c092 !important;
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #e7c092;
+}
+
+
+/* DROPDOWN */
+
+.dropdown-menu {
+    background-color: #171717;
+    border: 1px solid #444;
+}
+
+.dropdown-item {
+    color: white;
+    padding: 10px 20px;
+}
+
+.dropdown-item:hover {
+    background-color: #e7c092;
+    color: black;
+}
+
+
+/* ICONS */
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-icons a {
+    color: white;
+    font-size: 26px;
+    transition: 0.3s;
+}
+
+.nav-icons a:hover {
+    color: #e7c092;
+}
+
+
+/* HERO GRID */
+
+.hero {
+    width: 100%;
+    height: calc(100vh - 86px);
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+
+    gap: 2px;
+    background-color: #d5c2a9;
+}
+
+
+/* HERO BOX */
+
+.hero-box {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* IMAGES */
+
+.hero-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+}
+
+.hero-box:hover img {
+    transform: scale(1.06);
+}
+
+
+/* DARK OVERLAY */
+
+.hero-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.05)
+    );
+
+    pointer-events: none;
+}
+
+
+/* TEXT */
+
+.hero-content {
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    right: 8%;
+
+    transform: translateY(-50%);
+
+    text-align: center;
+    color: white;
+}
+
+.hero-content h2 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.hero-content p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+
+/* DISCOVER BUTTON */
+
+.hero-content a {
+    display: inline-block;
+
+    color: white;
+    text-decoration: none;
+
+    border: 1px solid white;
+    padding: 13px 25px;
+
+    font-size: 15px;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.hero-content a:hover {
+    background-color: white;
+    color: black;
+}
+
+.hero-content a i {
+    margin-left: 8px;
+}
+
+
+/* SENIORS POSITION */
+
+.hero-box:nth-child(3) .hero-content {
+    right: auto;
+    right: 8%;
+}
+
+
+/* KIDS POSITION */
+
+.hero-box:nth-child(4) .hero-content {
+    right: 8%;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 991px) {
+
+    .navbar {
+        height: auto;
+        padding: 12px 0;
+    }
+
+    .navbar-nav {
+        gap: 5px;
+        padding: 15px 0;
+    }
+
+    .nav-icons {
+        padding: 15px 0;
+    }
+
+    .hero {
+        height: calc(100vh - 75px);
+    }
+
+    .hero-content h2 {
+        font-size: 35px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .logo i {
+        font-size: 32px;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .logo span {
+        font-size: 9px;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+    }
+
+    .hero-box {
+        min-height: 250px;
+    }
+
+    .hero-content {
+        right: 5%;
+        left: 5%;
+    }
+
+    .hero-content h2 {
+        font-size: 25px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .hero-content a {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    .hero-box:nth-child(3) .hero-content {
+        left: 5%;
+    }
+
+}
