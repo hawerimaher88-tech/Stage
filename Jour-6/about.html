@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VESTORA | Fashion for Everyone</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Google Font: Cormorant Garamond -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css">
+
+
+    <style>
+      body {
+        background-color: #ffffff;
+        color: #111111;
+      }
+
+      /* Navbar */
+      .logo-link {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        height: 60px;
+        width: auto;
+      }
+
+      .brand-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: #111111;
+      }
+
+      .item-nav {
+        gap: 2.5rem;
+      }
+
+      .item-nav .nav-link {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        color: #111111 !important;
+        position: relative;
+        padding-bottom: 4px;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .item-nav .nav-link:hover {
+        opacity: 0.65;
+        transform: translateY(-1px);
+      }
+
+      .item-nav .nav-link.active::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 70%;
+        height: 1.5px;
+        background-color: #111111;
+      }
+
+      .nav-icons a,
+      .nav-icons label {
+        color: #111111;
+        text-decoration: none;
+        cursor: pointer;
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        transition: opacity 0.25s ease;
+      }
+
+      .nav-icons a:hover,
+      .nav-icons label:hover {
+        opacity: 0.65;
+      }
+
+      /* Hero / Title */
+      .about-header {
+        background-color: #fafafa;
+        border-bottom: 1px solid #ececec;
+        padding: 70px 0;
+      }
+
+      .about-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.6rem;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.9rem;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        margin-bottom: 16px;
+      }
+
+      .story-text {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        color: #675e5e;
+        line-height: 1.85;
+      }
+
+      .about-img-box {
+        height: 420px;
+        overflow: hidden;
+        border: 1px solid #ececec;
+      }
+
+      .about-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .about-img-box:hover img {
+        transform: scale(1.04);
+      }
+
+      .value-card {
+        border: 1px solid #ececec;
+        padding: 28px 22px;
+        background-color: #ffffff;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .value-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+      }
+
+      .value-card h5 {
+        font-family: "Cormorant Garamond", serif;
+        letter-spacing: 2px;
+        font-weight: 600;
+        margin-top: 12px;
+      }
+
+      .btn-dark-custom {
+        font-family: "Cormorant Garamond", serif;
+        background-color: #111111;
+        color: #ffffff;
+        border: 1px solid #111111;
+        letter-spacing: 2px;
+        padding: 10px 26px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.25s ease;
+      }
+
+      .btn-dark-custom:hover {
+        background-color: #ffffff;
+        color: #111111;
+      }
+
+      /* Side Bag Drawer (HTML + CSS only) */
+      .bag-checkbox {
+        display: none;
+      }
+
+      .bag-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(17, 17, 17, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        z-index: 1040;
+      }
+
+      .bag-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 360px;
+        max-width: 100%;
+        height: 100vh;
+        background-color: #ffffff;
+        border-left: 1px solid #ececec;
+        box-shadow: -8px 0 25px rgba(0, 0, 0, 0.08);
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+        z-index: 1050;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #bag-toggle:checked ~ .bag-backdrop {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #bag-toggle:checked ~ .bag-drawer {
+        transform: translateX(0);
+      }
+
+      .bag-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #ececec;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .bag-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.45rem;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        margin: 0;
+      }
+
+      .close-bag-btn {
+        font-size: 1.6rem;
+        line-height: 1;
+        cursor: pointer;
+        color: #111111;
+      }
+
+      .bag-empty {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 32px 24px;
+        color: #666666;
+      }
+
+      .bag-empty i {
+        font-size: 2.4rem;
+        color: #111111;
+        margin-bottom: 12px;
+      }
+
+      .bag-empty p {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        font-size: 0.95rem;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+
+        <div class="container-fluid px-4">
+
+
+            <a class="navbar-brand" href="acceuil.html">
+                <div class="logo">
+                    <i class="bi bi-shop"></i>
+
+                    <div>
+                        <h1>VESTORA</h1>
+                        <span>FASHION FOR EVERYONE</span>
+                    </div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarContent">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="acceuil.html">Home</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#"
+                            data-bs-toggle="dropdown">
+                            Shop
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="men.html">Men</a></li>
+                            <li><a class="dropdown-item" href="women.html">Women</a></li>
+                            <li><a class="dropdown-item" href="seniors.html">Seniors</a></li>
+                            <li><a class="dropdown-item" href="kids.html">Kids</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#"
+                            data-bs-toggle="dropdown">
+                            Styles
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="italian.html">Italian</a></li>
+                            <li><a class="dropdown-item" href="american.html">American</a></li>
+                            <li><a class="dropdown-item" href="arabic.html">Arabic</a></li>
+                            <li><a class="dropdown-item" href="french.html">French</a></li>
+                            <li><a class="dropdown-item" href="vintage.html">Vintage</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+                <!-- ICONS -->
+                <div class="nav-icons">
+
+                    <a href="#" aria-label="Search">
+                        <div class="d-flex align-items-center gap-3">
+
+    <!-- Search -->
+                        <div class="dropdown">
+                            <button class="btn text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-search fs-4"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end p-2">
+                                 <form class="d-flex">
+                                    <input type="search" class="form-control" placeholder="Search products..."> 
+                                    <button class="btn btn-dark ms-2" type="submit">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" aria-label="Wishlist">
+                        <i class="bi bi-heart"></i>
+                    </a>
+
+                    <a href="cart.html" aria-label="Shopping cart">
+                        <i class="bi bi-bag"></i>
+                        
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <input type="checkbox" id="bag-toggle" class="bag-checkbox" />
+
+  
+    <!-- Side Bag Backdrop & Drawer -->
+    <label for="bag-toggle" class="bag-backdrop" aria-label="Close Bag"></label>
+
+    <aside class="bag-drawer" aria-label="Shopping Bag">
+      <div class="bag-header">
+        <h2 class="bag-title">YOUR BAG</h2>
+        <label for="bag-toggle" class="close-bag-btn" aria-label="Close"
+          >&times;</label
+        >
+      </div>
+
+      <div class="bag-empty">
+        <i class="bi bi-bag-heart"></i>
+        <p>Your bag is currently empty.</p>
+      </div>
+    </aside>
+
+    <!-- Page Header -->
+    <header class="about-header text-center">
+      <div class="container">
+        <h1 class="about-title mb-2">About VESTORA</h1>
+        <p class="text-muted mb-0">
+          Minimalist silhouettes, everyday comfort, and timeless details.
+        </p>
+      </div>
+    </header>
+
+    <!-- Brand Story Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-6">
+            <div class="about-img-box">
+              <img src="IMG/vestora about.jpeg" alt="Styleora Brand Story" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h2 class="section-title">Our Vision</h2>
+            <p class="story-text">
+              VESTORA is designed as a modern wardrobe destination offering
+              thoughtfully selected pieces for woman, man, and younger
+              collections. Our focus is clean structure, soft fabrics, and
+              balanced proportions that transition effortlessly from daily wear to
+              special moments.
+            </p>
+            <p class="story-text">
+              Every section in our store is organized to make browsing simple,
+              clear, and visually calm—keeping the attention on cut, texture,
+              and color harmony.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="women.html" class="btn-dark-custom"
+                >Woman Collection</a
+              >
+              <a href="men.html" class="btn-dark-custom"
+                >Man Collection</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="py-5 bg-light border-top border-bottom">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title">What Defines Us</h2>
+        </div>
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="value-card h-100">
+              <i class="bi bi-scissors" style="font-size: 2rem"></i>
+              <h5>Clean Tailoring</h5>
+              <p class="story-text small mb-0">
+                Structured cuts and neat finishes crafted for comfortable
+                movement all day long.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="value-card h-100">
+              <i class="bi bi-palette2" style="font-size: 2rem"></i>
+              <h5>Refined Palettes</h5>
+              <p class="story-text small mb-0">
+                Neutral tones, warm earth shades, and classic contrast pieces
+                that pair easily.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="value-card h-100">
+              <i class="bi bi-gem" style="font-size: 2rem"></i>
+              <h5>Lasting Quality</h5>
+              <p class="story-text small mb-0">
+                Carefully selected fabrics and durable stitching made to keep their shape and softness over time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container-fluid footer-container">
+
+        <div class="row gy-4">
+
+            <!-- BRAND -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <h2 class="footer-logo">VESTORA</h2>
+
+                <p class="footer-description">
+                    Fashion is more than clothing.
+                    It is a way to express who you are.
+                    Discover timeless elegance for everyone.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+
+                    <a href="#"><i class="bi bi-pinterest"></i></a>
+
+                    <a href="#"><i class="bi bi-tiktok"></i></a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5>QUICK LINKS</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="acceuil.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Our Collections</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SHOP -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5>SHOP</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="seniors.html">Seniors</a></li>
+                    <li><a href="kids.html">Kids</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CUSTOMER SERVICE -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5>CUSTOMER SERVICE</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEWSLETTER -->
+
+        <div class="newsletter">
+
+            <h4>STAY IN STYLE</h4>
+
+            <p>Subscribe to receive our latest collections and exclusive offers.</p>
+
+            <form class="newsletter-form">
+
+                <input type="email"
+                       placeholder="Enter your email address"
+                       required>
+
+                <button type="submit">SUBSCRIBE</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-bottom">
+
+            <p>© 2026 VESTORA. All Rights Reserved.</p>
+
+            <p>FASHION FOR EVERYONE</p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+ 
+  </body>
+</html>
